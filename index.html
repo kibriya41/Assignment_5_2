@@ -44,7 +44,121 @@
       }
     </style>
   </head>
-  <body>
+  <body class="bg-base-300">
 
+    <section class="bg-base-200 flex items-center justify-center min-h-screen">
+        <div class="card w-[520px] bg-base-100 shadow-2xl border ">
+          <div class="card-body">
+            <div class="flex justify-center mb-3">
+              <img src="assets/github-logo.png" alt="" />
+            </div>
+            <h2 class="text-center font-semibold text-2xl">
+              GitHub Issues Tracker
+            </h2>
+            <p class="text-center text-[#64748B] mb-6">
+              Sign in to manage your issues
+            </p>
+    
+            <label class="label">Username</label>
+            <input
+              id="username"
+              type="text"
+              placeholder="Enter Username"
+              class="input rounded-lg w-full"
+            />
+            <p class="text-sm text-[#4A00FF] mt-1">Default: admin</p>
+    
+            <label class="label mt-3">Password</label>
+            <input
+              id="pin"
+              type="password"
+              maxlength="8"
+              placeholder="Enter Password"
+              class="input rounded-lg w-full"
+            />
+            <p class="text-sm text-[#4A00FF] mt-1">Default: admin123</p>
+    
+            <button id="sign-btn" class="btn btn-primary mt-4 w-full rounded-lg">
+              Sign In
+            </button>
+    
+            <div class="divider">OR</div>
+    
+            <p class="text-[#64748B] mb-2 text-center">Demo Credentials:</p>
+            <div class="bg-base-200 p-4 rounded-lg text-center text-sm">
+              <p><spun class="font-bold">Username:</spun> admin</p>
+              <p><spun class="font-bold">Password:</spun> admin123</p>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <nav>
+      <div class="navbar bg-base-100 shadow-sm">
+        <div class="flex-1">
+          <a class="btn btn-ghost text-2xl">
+            <span><img class="w-6" src="assets/github-logo.png" alt="" /></span>
+            GitHub Issues Tracker</a
+          >
+        </div>
+        <div class="flex gap-2">
+          <label class="input">
+            <svg
+              class="h-[1em] opacity-50"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+            >
+              <g
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="2.5"
+                fill="none"
+                stroke="currentColor"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </g>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              required
+              placeholder="Search issues..."
+            />
+          </label>
+          <button class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i>New Issue
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="w-10/12 mx-auto">
+      <section class="flex justify-start mb-8 p-6 bg-base-100 mt-16 rounded-lg">
+        <div class="tabs tabs-boxed bg-white p-1 gap-2">
+          <button
+            onclick="filterIssues('All')"
+            class="tab-btn tab px-8 rounded-md tab-active-custom"
+            id="tab-All"
+          >
+            All
+          </button>
+          <button
+            onclick="filterIssues('Open')"
+            class="tab-btn tab px-8 rounded-md"
+            id="tab-Open"
+          >
+            Open
+          </button>
+          <button
+            onclick="filterIssues('Closed')"
+            class="tab-btn tab px-8 rounded-md"
+            id="tab-Closed"
+          >
+            Closed
+          </button>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
